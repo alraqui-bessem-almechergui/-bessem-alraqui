@@ -5,201 +5,227 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-  background-color: #f6f7f5;
-  color: #1f2924;
-  line-height: 1.8;
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: #f4f7f5;
+  color: #1c2822;
+  line-height: 1.85;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.site-header {
-  background-color: #1b4332;
-  color: #ffffff;
-  text-align: center;
-  padding: 2rem 1.25rem;
-  border-bottom: 4px solid #40916c;
-}
-
-.basmala {
-  font-size: 1.15rem;
-  opacity: 0.92;
-  margin-bottom: 0.5rem;
-}
-
-.site-header h1 {
-  font-size: 1.6rem;
-  font-weight: 700;
-}
-
 .container {
   width: 100%;
-  max-width: 960px;
-  margin: 1.75rem auto;
+  max-width: 1040px;
+  margin: 0 auto;
   padding: 0 1.25rem;
-  flex: 1;
 }
 
-.hadith-box {
-  background-color: #ffffff;
-  border-right: 5px solid #2d6a4f;
-  border-radius: 10px;
-  padding: 1.2rem 1.4rem;
-  margin-bottom: 1.5rem;
-  font-size: 1.05rem;
-  color: #1b4332;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+/* الترويسة وشريط التنقل */
+.site-header {
+  background: linear-gradient(135deg, #163a2c 0%, #1f4f3c 100%);
+  color: #ffffff;
+  padding: 2rem 0 1.5rem;
+  border-bottom: 4px solid #3b8d6a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
-/* شريط التنقل بين الأقسام */
-.sections-nav {
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #e6f4ed;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.site-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.site-subtitle {
+  font-size: 1rem;
+  color: #d8ece2;
+  font-weight: 400;
+}
+
+.main-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-bottom: 1.75rem;
-  justify-content: center;
+  padding-top: 0.5rem;
 }
 
-.nav-btn {
-  background-color: #ffffff;
-  color: #1b4332;
-  border: 1px solid #c7d6ce;
-  border-radius: 8px;
-  padding: 0.55rem 1rem;
-  font-size: 0.95rem;
-  font-family: inherit;
-  cursor: pointer;
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: #e8f5ee;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
   transition: all 0.2s ease;
 }
 
-.nav-btn:hover {
-  background-color: #e9f2ed;
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
 
-.nav-btn.active {
-  background-color: #1b4332;
-  color: #ffffff;
-  border-color: #1b4332;
+.nav-link.active {
+  background-color: #ffffff;
+  color: #163a2c;
+  border-color: #ffffff;
 }
 
-/* بطاقات الواجهة الرئيسية */
+/* المحتوى الرئيسي */
+.main-content {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+/* بطاقة الحديث النبوي */
+.hadith-card {
+  background-color: #ffffff;
+  border-right: 5px solid #2b6e52;
+  border-radius: 14px;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 3px 12px rgba(22, 58, 44, 0.06);
+}
+
+.hadith-text {
+  font-size: 1.05rem;
+  color: #213029;
+  margin-bottom: 0.75rem;
+}
+
+.hadith-quote {
+  color: #163a2c;
+  font-weight: 700;
+}
+
+.hadith-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: #2b6e52;
+  font-weight: 600;
+}
+
+/* شبكة الأقسام الأربعة */
 .sections-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.35rem;
 }
 
-.section-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8e4;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  cursor: pointer;
+.section-box {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.section-card:hover {
-  transform: translateY(-3px);
-  border-color: #40916c;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-}
-
-.section-card h2 {
-  font-size: 1.2rem;
-  color: #1b4332;
-  margin-bottom: 0.6rem;
-}
-
-.section-card p {
-  font-size: 0.95rem;
-  color: #4a5550;
-  margin-bottom: 1rem;
-}
-
-.open-label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #2d6a4f;
-}
-
-/* عرض محتوى القسم المفتوح */
-.section-content {
+  text-decoration: none;
   background-color: #ffffff;
-  border: 1px solid #e2e8e4;
+  color: inherit;
+  border: 1px solid #dde7e2;
+  border-radius: 16px;
+  padding: 1.6rem 1.4rem;
+  box-shadow: 0 3px 10px rgba(22, 58, 44, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.section-box:hover {
+  transform: translateY(-4px);
+  border-color: #3b8d6a;
+  box-shadow: 0 10px 22px rgba(22, 58, 44, 0.1);
+}
+
+.section-icon {
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.section-header-bar {
+  background-color: #e7f3ec;
+  color: #1f4f3c;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 2px solid #e9f2ed;
-}
-
-.section-header-bar h2 {
-  color: #1b4332;
-  font-size: 1.35rem;
-}
-
-.back-btn {
-  background-color: #e9f2ed;
-  color: #1b4332;
-  border: 1px solid #b7cec1;
-  border-radius: 8px;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.9rem;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.back-btn:hover {
-  background-color: #d8e8df;
-}
-
-.post-item {
-  background-color: #fafbfa;
-  border: 1px solid #e6ece8;
-  border-right: 4px solid #40916c;
-  border-radius: 8px;
-  padding: 1.2rem;
+  justify-content: center;
+  font-size: 1.25rem;
   margin-bottom: 1rem;
 }
 
-.post-item:last-child {
-  margin-bottom: 0;
+.section-box h2 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #163a2c;
+  margin-bottom: 0.55rem;
 }
 
-.post-item h3 {
-  color: #1b4332;
-  font-size: 1.12rem;
-  margin-bottom: 0.5rem;
+.section-box p {
+  font-size: 0.94rem;
+  color: #4b5c54;
+  flex: 1;
+  margin-bottom: 1.15rem;
 }
 
-.post-item p {
-  color: #2f3a35;
-  font-size: 0.98rem;
+.section-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #236449;
 }
 
-.hidden {
-  display: none;
-}
-
+/* التذييل */
 .site-footer {
-  background-color: #1b4332;
-  color: #ffffff;
+  background-color: #163a2c;
+  color: #e8f5ee;
+  padding: 1.35rem 0;
   text-align: center;
-  padding: 1.25rem;
-  font-size: 0.95rem;
-  margin-top: 2rem;
+  border-top: 3px solid #3b8d6a;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.duaa-line {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+/* تجاوب الشاشات الصغيرة */
+@media (max-width: 600px) {
+  .site-title {
+    font-size: 1.45rem;
   }
+
+  .hadith-card {
+    padding: 1.15rem 1.2rem;
+  }
+
+  .section-box {
+    padding: 1.35rem 1.2rem;
+  }
+  }
+  
