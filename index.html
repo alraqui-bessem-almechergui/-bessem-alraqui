@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة علمية خاصة بالرقية الشرعية وكل ما يتعلق بها</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="basmala">بسم الله الرحمن الرحيم</p>
+    <h1>منصة علمية خاصة بالرقية الشرعية وكل ما يتعلق بها</h1>
+  </header>
+
+  <main class="container">
+    <blockquote class="hadith-box">
+      عن عبد الله بن مسعود رضي الله عنه قال: قال رسول الله ﷺ: «إن الرقى والتمائم والتولة شرك».
+    </blockquote>
+
+    <!-- شريط التنقل السريع بين الأقسام -->
+    <nav class="sections-nav" aria-label="أقسام المنصة">
+      <button class="nav-btn active" onclick="showSection('all', this)">الرئيسية (كل الأقسام)</button>
+      <button class="nav-btn" onclick="showSection('articles', this)">المقالات</button>
+      <button class="nav-btn" onclick="showSection('experiences', this)">المجربات</button>
+      <button class="nav-btn" onclick="showSection('benefits', this)">الفوائد واللطائف</button>
+      <button class="nav-btn" onclick="showSection('fatwas', this)">فتاوى الرقى والعلاجات</button>
+    </nav>
+
+    <!-- البطاقات الرئيسية للأقسام (تظهر في الواجهة الرئيسية) -->
+    <section id="home-cards" class="sections-grid">
+      <article class="section-card" onclick="openSectionFromCard('articles')">
+        <h2>المقالات</h2>
+        <p>مقالات علمية وتأصيلية في الرقية الشرعية وضوابطها.</p>
+        <span class="open-label">اضغط لفتح القسم ←</span>
+      </article>
+
+      <article class="section-card" onclick="openSectionFromCard('experiences')">
+        <h2>المجربات</h2>
+        <p>تجارب وفوائد عملية منضبطة بالكتاب والسنة.</p>
+        <span class="open-label">اضغط لفتح القسم ←</span>
+      </article>
+
+      <article class="section-card" onclick="openSectionFromCard('benefits')">
+        <h2>الفوائد واللطائف</h2>
+        <p>لطائف علمية ونفائس مختارة في العلاج والرقية.</p>
+        <span class="open-label">اضغط لفتح القسم ←</span>
+      </article>
+
+      <article class="section-card" onclick="openSectionFromCard('fatwas')">
+        <h2>فتاوى الرقى والعلاجات</h2>
+        <p>فتاوى وأحكام شرعية متعلقة بالرقية والاستشفاء.</p>
+        <span class="open-label">اضغط لفتح القسم ←</span>
+      </article>
+    </section>
+
+    <!-- محتوى قسم المقالات -->
+    <section id="articles" class="section-content hidden">
+      <div class="section-header-bar">
+        <h2>قسم المقالات</h2>
+        <button class="back-btn" onclick="resetToHome()">العودة للرئيسية</button>
+      </div>
+
+      <article class="post-item">
+        <h3>شروط جواز الرقية الشرعية عند أهل العلم</h3>
+        <p>
+          أجمع العلماء على جواز الرقى عند اجتماع ثلاثة شروط: أن يكون بكلام الله تعالى أو بأسمائه وصفاته، وباللسان العربي أو بما يُعرف معناه من غيره، وأن يُعتقد أن الرقية لا تؤثر بذاتها بل بذات الله تعالى وقدرته.
+        </p>
+      </article>
+    </section>
+
+    <!-- محتوى قسم المجربات -->
+    <section id="experiences" class="section-content hidden">
+      <div class="section-header-bar">
+        <h2>قسم المجربات</h2>
+        <button class="back-btn" onclick="resetToHome()">العودة للرئيسية</button>
+      </div>
+
+      <article class="post-item">
+        <h3>ضابط العمل بالمجربات النافعة</h3>
+        <p>
+          المجربات النافعة في الاستشفاء هي ما ثبت نفعه بالتجربة الصحيحة ولم يخالف نصاً شرعياً ولم يتضمن شركاً أو بدعة أو تعلقاً بغير الله، مع بقاء الاعتماد القلبي على الله وحده.
+        </p>
+      </article>
+    </section>
+
+    <!-- محتوى قسم الفوائد واللطائف -->
+    <section id="benefits" class="section-content hidden">
+      <div class="section-header-bar">
+        <h2>قسم الفوائد واللطائف</h2>
+        <button class="back-btn" onclick="resetToHome()">العودة للرئيسية</button>
+      </div>
+
+      <article class="post-item">
+        <h3>فائدة في قراءة الفاتحة بنية الاستشفاء</h3>
+        <p>
+          سورة الفاتحة هي أعظم سورة في القرآن وهي الشافية والكافية، وتكرارها بتدبر ويقين على موضع الألم أو في الماء من أنفع ما يستشفي به المؤمن بإذن الله.
+        </p>
+      </article>
+    </section>
+
+    <!-- محتوى قسم فتاوى الرقى والعلاجات -->
+    <section id="fatwas" class="section-content hidden">
+      <div class="section-header-bar">
+        <h2>قسم فتاوى الرقى والعلاجات</h2>
+        <button class="back-btn" onclick="resetToHome()">العودة للرئيسية</button>
+      </div>
+
+      <article class="post-item">
+        <h3>حكم تعليق التمائم ولو كانت من القرآن</h3>
+        <p>
+          القول الراجح المحقق عند جماعة من المحققين هو المنع من تعليق التمائم مطلقاً سداً لذريعة الشرك وعملاً بعموم النهي النبوي: «من علّق تميمة فقد أشرك»، والاقتصار على الرقية المقروءة والدعاء المشروع.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>لا تنس أن تصلي وتسلم على رسول الله ﷺ</p>
+  </footer>
+
+  <script>
+    function showSection(sectionId, btnElement) {
+      const homeCards = document.getElementById('home-cards');
+      const allContents = document.querySelectorAll('.section-content');
+      const allButtons = document.querySelectorAll('.nav-btn');
+
+      allButtons.forEach(btn => btn.classList.remove('active'));
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+
+      if (sectionId === 'all') {
+        homeCards.classList.remove('hidden');
+        allContents.forEach(sec => sec.classList.add('hidden'));
+      } else {
+        homeCards.classList.add('hidden');
+        allContents.forEach(sec => {
+          if (sec.id === sectionId) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    function openSectionFromCard(sectionId) {
+      const buttons = document.querySelectorAll('.nav-btn');
+      let targetBtn = null;
+      buttons.forEach(btn => {
+        if (btn.getAttribute('onclick').includes("'" + sectionId + "'")) {
+          targetBtn = btn;
+        }
+      });
+      showSection(sectionId, targetBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToHome() {
+      const homeBtn = document.querySelector('.nav-btn');
+      showSection('all', homeBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+    </html>
+        
