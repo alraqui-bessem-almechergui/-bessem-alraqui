@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قراءة الفتوى - الراقي بسام المشرقي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge"><i class="fa-solid fa-moon"></i> بسم الله الرحمن الرحيم</span>
+        <h1 class="site-title">الراقي بسام المشرقي</h1>
+        <p class="site-subtitle">منصة علمية خاصة بالرقية الشرعية وكل ما يتعلق بها</p>
+      </div>
+      <nav class="main-nav" aria-label="الأقسام الرئيسية">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+        <a href="articles.html" class="nav-link"><i class="fa-solid fa-feather-pointed"></i> المقالات</a>
+        <a href="mujarabbat.html" class="nav-link"><i class="fa-solid fa-book-open"></i> المجربات</a>
+        <a href="fawaid.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> الفوائد واللطائف</a>
+        <a href="ruqya-fatwas.html" class="nav-link active"><i class="fa-solid fa-scale-balanced"></i> فتاوى الرقى والعلاجات</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <article class="reader-card" aria-label="محتوى الفتوى">
+      <h2 id="itemTitle" class="reader-title">جاري تحميل الفتوى...</h2>
+      <div id="itemMeta" class="reader-meta"></div>
+      <div id="itemContent" class="reader-body">
+        <p>يرجى الانتظار قليلاً أثناء جلب نص الفتوى...</p>
+      </div>
+
+      <div class="reader-actions">
+        <a href="ruqya-fatwas.html" class="action-btn back-section-btn"><i class="fa-solid fa-arrow-right"></i> العودة إلى فتاوى الرقى والعلاجات</a>
+        <button type="button" id="shareBtn" class="action-btn share-btn"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
+      </div>
+    </article>
+  </main>
+
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite">تم نسخ الرابط</div>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله ﷺ</p>
+    </div>
+  </footer>
+
+  <script src="ruqya-fatwas.js"></script>
+  <script>
+    (function () {
+      const items = typeof allRuqyaFatwas !== "undefined" ? allRuqyaFatwas : [];
+      const params = new URLSearchParams(window.location.search);
+      const id = (params.get("id") || "").trim();
+
+      const titleEl = document.getElementById("itemTitle");
+      const metaEl = document.getElementById("itemMeta");
+      const contentEl = document.getElementById("itemContent");
+      const shareBtn = document.getElementById("shareBtn");
+      const toastEl = document.getElementById("toastMsg");
+
+      let currentTitle = document.title;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      function renderMeta(author, date) {
+        const parts = [];
+        if (author) parts.push(`<span><i class="fa-solid fa-user-pen"></i> ${author}</span>`);
+        if (date) parts.push(`<span><i class="fa-regular fa-calendar-days"></i> ${date}</span>`);
+        metaEl.innerHTML = parts.join("");
+      }
+
+      function renderNotFound(message) {
+        titleEl.textContent = "المادة غير موجودة (not-found)";
+        document.title = "المادة غير موجودة - الراقي بسام المشرقي";
+        currentTitle = document.title;
+        metaEl.innerHTML = "";
+        contentEl.innerHTML = `<div class="empty-state">${message}</div>`;
+      }
+
+      async function copyFallback(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_) {}
+
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      shareBtn.addEventListener("click", async () => {
+        const shareUrl = window.location.href;
+        const shareTitle = currentTitle;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: shareTitle,
+              text: shareTitle,
+              url: shareUrl
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              const copied = await copyFallback(`${shareTitle}\n${shareUrl}`);
+              if (copied) showToast("تم نسخ الرابط");
+              return;
+            }
+          }
+        }
+
+        const copied = await copyFallback(`${shareTitle}\n${shareUrl}`);
+        if (copied) showToast("تم نسخ الرابط");
+      });
+
+      if (!id) {
+        renderNotFound("لم يتم تحديد معرّف الفتوى المطلوب في الرابط.");
+        return;
+      }
+
+      const fallbackItem = items.find((entry) => entry.id === id) || null;
+      if (fallbackItem) {
+        titleEl.textContent = fallbackItem.title || "فتوى";
+        document.title = `${fallbackItem.title} - فتاوى الرقى والعلاجات`;
+        currentTitle = fallbackItem.title || document.title;
+        renderMeta(fallbackItem.author, fallbackItem.date);
+      }
+
+      fetch("data/ruqya-fatwas/" + encodeURIComponent(id) + ".json")
+        .then((res) => {
+          if (!res.ok) throw new Error("not-found");
+          return res.json();
+        })
+        .then((data) => {
+          const finalTitle = data.title || (fallbackItem && fallbackItem.title) || "فتوى";
+          const finalAuthor = data.author || (fallbackItem && fallbackItem.author) || "";
+          const finalDate = data.date || (fallbackItem && fallbackItem.date) || "";
+          const finalContent = data.content || (fallbackItem && fallbackItem.snippet ? `<p>${fallbackItem.snippet}</p>` : "");
+
+          titleEl.textContent = finalTitle;
+          document.title = `${finalTitle} - فتاوى الرقى والعلاجات`;
+          currentTitle = finalTitle;
+          renderMeta(finalAuthor, finalDate);
+
+          if (finalContent) {
+            contentEl.innerHTML = finalContent;
+          } else {
+            renderNotFound("تعذر العثور على محتوى هذه الفتوى (not-found).");
+          }
+        })
+        .catch(() => {
+          if (fallbackItem && fallbackItem.snippet) {
+            contentEl.innerHTML = `<p>${fallbackItem.snippet}</p>`;
+          } else {
+            renderNotFound("تعذر العثور على ملف الفتوى المطلوب أو أن المعرّف غير صحيح (not-found).");
+          }
+        });
+    })();
+  </script>
+</body>
+    </html>
+                              
