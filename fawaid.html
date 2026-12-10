@@ -29,14 +29,18 @@
   </header>
 
   <main class="container main-content">
-    <section class="hadith-card" aria-label="قسم الفوائد واللطائف">
-      <h2 class="hadith-quote" style="font-size: 1.35rem; margin-bottom: 0.4rem;">الفوائد واللطائف</h2>
-      <p class="hadith-text" style="margin-bottom: 1.25rem;">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
+    <section class="archive-box" aria-label="قائمة الفوائد واللطائف">
+      <div class="archive-header">
+        <h2 class="archive-title"><i class="fa-solid fa-lightbulb"></i> الفوائد واللطائف</h2>
+        <p class="archive-desc">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
+      </div>
 
-      <article style="background:#f9fbfa; border:1px solid #e1ebe6; border-right:4px solid #3b8d6a; border-radius:12px; padding:1.1rem; margin-bottom:1rem;">
-        <h3 style="color:#163a2c; font-size:1.1rem; margin-bottom:0.4rem;">لطيفة في ملازمة الذكر والسكينة</h3>
-        <p class="hadith-text" style="margin-bottom:0;">المداومة على الأذكار المشروعة صباحاً ومساءً وعند النوم حصن حصين وطمأنينة للقلب، وهي من أعظم أسباب الحفظ والعافية بإذن الله.</p>
-      </article>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="search" id="searchInput" class="search-input" placeholder="ابحث في العنوان، المقتطف، التاريخ، أو الكاتب..." aria-label="بحث في الفوائد واللطائف" />
+      </div>
+
+      <div id="itemsContainer" class="items-list"></div>
     </section>
   </main>
 
@@ -45,6 +49,51 @@
       <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله ﷺ</p>
     </div>
   </footer>
+
+  <script src="fawaid.js"></script>
+  <script>
+    (function () {
+      const items = typeof allFawaid !== "undefined" ? allFawaid : [];
+      const container = document.getElementById("itemsContainer");
+      const searchInput = document.getElementById("searchInput");
+
+      function renderItems(query) {
+        const q = (query || "").trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          const hay = [
+            item.title || "",
+            item.snippet || "",
+            item.date || "",
+            item.author || ""
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="empty-state">لا توجد مواد مطابقة لبحثك في هذا القسم.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map((item) => {
+          const readUrl = "read-fawaid.html?id=" + encodeURIComponent(item.id);
+          return `
+            <article class="item-card">
+              <h3 class="item-title"><a href="${readUrl}">${item.title}</a></h3>
+              <div class="item-meta">
+                ${item.author ? `<span><i class="fa-solid fa-user-pen"></i> ${item.author}</span>` : ""}
+                ${item.date ? `<span><i class="fa-regular fa-calendar-days"></i> ${item.date}</span>` : ""}
+              </div>
+              <p class="item-snippet">${item.snippet || ""}</p>
+              <a href="${readUrl}" class="read-more-btn">قراءة الفائدة <i class="fa-solid fa-arrow-left"></i></a>
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderItems("");
+      searchInput.addEventListener("input", (e) => renderItems(e.target.value));
+    })();
+  </script>
 </body>
-    </html>
-                                                                             
+  </html>
+  
