@@ -29,14 +29,18 @@
   </header>
 
   <main class="container main-content">
-    <section class="hadith-card" aria-label="قسم المقالات">
-      <h2 class="hadith-quote" style="font-size: 1.35rem; margin-bottom: 0.4rem;">المقالات</h2>
-      <p class="hadith-text" style="margin-bottom: 1.25rem;">مقالات وتأملات في الرقية واليقين وضوابط الاستشفاء والمنهج.</p>
+    <section class="archive-box" aria-label="قائمة المقالات">
+      <div class="archive-header">
+        <h2 class="archive-title"><i class="fa-solid fa-feather-pointed"></i> المقالات</h2>
+        <p class="archive-desc">مقالات وتأملات في الرقية واليقين وضوابط الاستشفاء والمنهج.</p>
+      </div>
 
-      <article style="background:#f9fbfa; border:1px solid #e1ebe6; border-right:4px solid #3b8d6a; border-radius:12px; padding:1.1rem; margin-bottom:1rem;">
-        <h3 style="color:#163a2c; font-size:1.1rem; margin-bottom:0.4rem;">أصل اليقين بالله في باب الرقية والاستشفاء</h3>
-        <p class="hadith-text" style="margin-bottom:0;">الرقية سبب شرعي نافع بإذن الله، وكمال أثرها مرتبط بحضور القلب، وصدق التوجه إلى الله تعالى، واليقين بأن الشفاء بيده وحده لا شريك له.</p>
-      </article>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="search" id="searchInput" class="search-input" placeholder="ابحث في العنوان، المقتطف، التاريخ، أو الكاتب..." aria-label="بحث في المقالات" />
+      </div>
+
+      <div id="itemsContainer" class="items-list"></div>
     </section>
   </main>
 
@@ -45,5 +49,51 @@
       <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله ﷺ</p>
     </div>
   </footer>
+
+  <script src="articles.js"></script>
+  <script>
+    (function () {
+      const items = typeof allArticles !== "undefined" ? allArticles : [];
+      const container = document.getElementById("itemsContainer");
+      const searchInput = document.getElementById("searchInput");
+
+      function renderItems(query) {
+        const q = (query || "").trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          const hay = [
+            item.title || "",
+            item.snippet || "",
+            item.date || "",
+            item.author || ""
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="empty-state">لا توجد مواد مطابقة لبحثك في هذا القسم.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map((item) => {
+          const readUrl = "read-article.html?id=" + encodeURIComponent(item.id);
+          return `
+            <article class="item-card">
+              <h3 class="item-title"><a href="${readUrl}">${item.title}</a></h3>
+              <div class="item-meta">
+                ${item.author ? `<span><i class="fa-solid fa-user-pen"></i> ${item.author}</span>` : ""}
+                ${item.date ? `<span><i class="fa-regular fa-calendar-days"></i> ${item.date}</span>` : ""}
+              </div>
+              <p class="item-snippet">${item.snippet || ""}</p>
+              <a href="${readUrl}" class="read-more-btn">قراءة المقال <i class="fa-solid fa-arrow-left"></i></a>
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderItems("");
+      searchInput.addEventListener("input", (e) => renderItems(e.target.value));
+    })();
+  </script>
 </body>
-</html>
+    </html>
+          
