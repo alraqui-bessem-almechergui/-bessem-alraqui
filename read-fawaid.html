@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قراءة الفائدة - الراقي بسام المشرقي</title>
+  <title>الفوائد واللطائف - الراقي بسام المشرقي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -15,7 +15,7 @@
       margin: 0;
       background-color: #f8faf9;
       color: #1f2937;
-      line-height: 1.9;
+      line-height: 1.85;
     }
     .site-header {
       background-color: #184d32;
@@ -73,113 +73,119 @@
       border-color: #ffffff;
     }
     .main-content {
-      max-width: 860px;
+      max-width: 960px;
       margin: 32px auto;
       padding: 0 20px;
     }
-    .reader-card {
+    .archive-box {
+      background: #ffffff;
+      border: 1px solid #e2ece6;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(24, 77, 50, 0.05);
+    }
+    .archive-title {
+      font-size: 22px;
+      color: #184d32;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .archive-desc {
+      font-size: 14px;
+      color: #4b5563;
+      margin: 0 0 20px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6b7280;
+    }
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 40px 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: #184d32;
+    }
+    .items-list {
+      display: grid;
+      gap: 16px;
+    }
+    .item-card {
       background: #ffffff;
       border: 1px solid #e2ece6;
       border-right: 4px solid #184d32;
-      border-radius: 12px;
-      padding: 28px 24px;
-      box-shadow: 0 3px 12px rgba(24, 77, 50, 0.06);
+      border-radius: 10px;
+      padding: 18px 20px;
     }
-    .reader-title {
-      font-size: 24px;
-      color: #184d32;
-      margin: 0 0 12px;
+    .item-title {
+      font-size: 18px;
+      margin: 0 0 8px;
       line-height: 1.5;
     }
-    .reader-meta {
+    .item-title a {
+      color: #111827;
+      text-decoration: none;
+    }
+    .item-title a:hover {
+      color: #184d32;
+    }
+    .item-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13.5px;
+      gap: 14px;
+      font-size: 13px;
       color: #6b7280;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 10px;
     }
-    .reader-body p {
-      margin: 0 0 16px;
-      font-size: 16px;
-      color: #1f2937;
+    .item-snippet {
+      font-size: 14.5px;
+      color: #374151;
+      margin: 0 0 14px;
     }
-    .reader-actions {
+    .card-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 1px dashed #d1d5db;
     }
-    .action-btn {
+    .read-more-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      text-decoration: none;
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-    .back-section-btn {
+      gap: 6px;
       background-color: #184d32 !important;
       color: #ffffff !important;
-      border: 1px solid #184d32 !important;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.2s ease;
     }
-    .back-section-btn:hover {
+    .read-more-btn:hover {
       background-color: #123b26 !important;
     }
-
-    /* زر المشاركة أمام زر العودة للخلف يظهر عند ظهور العنصر/نهايته كاملاً في الشاشة */
-    .share-btn {
-      display: none !important;
-      background-color: #fdf8ef !important;
-      color: #976414 !important;
-      border: 1px solid #d69e2e !important;
-    }
-    .share-btn.visible-share {
-      display: inline-flex !important;
-    }
-    .share-btn:hover {
-      background-color: #b7791f !important;
-      color: #ffffff !important;
-      border-color: #b7791f !important;
-    }
-
     .empty-state {
       text-align: center;
-      padding: 24px 12px;
+      padding: 24px;
       color: #4b5563;
-      background-color: #f9fbfa;
+      background: #f9fbfa;
       border-radius: 8px;
-    }
-    .toast-msg {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translate(-50%, 14px);
-      background-color: #184d32;
-      color: #ffffff;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 9999;
-    }
-    .toast-msg.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
     }
     .site-footer {
       margin-top: 40px;
@@ -215,25 +221,24 @@
   </header>
 
   <main class="container main-content">
-    <article class="reader-card" aria-label="محتوى الفائدة">
-      <h2 id="itemTitle" class="reader-title">جاري تحميل الفائدة...</h2>
-      <div id="itemMeta" class="reader-meta"></div>
-      <div id="itemContent" class="reader-body">
-        <p>يرجى الانتظار قليلاً أثناء جلب نص الفائدة...</p>
+    <section class="archive-box" aria-label="قائمة الفوائد واللطائف">
+      <div class="archive-header">
+        <h2 class="archive-title"><i class="fa-solid fa-lightbulb"></i> الفوائد واللطائف</h2>
+        <p class="archive-desc">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
       </div>
 
-      <div class="reader-actions">
-        <button type="button" id="shareBtn" class="action-btn share-btn"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
-        <a href="index.html" class="action-btn back-section-btn"><i class="fa-solid fa-arrow-right"></i> العودة إلى الواجهة الرئيسية</a>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="search" id="searchInput" class="search-input" placeholder="ابحث في العنوان، المقتطف، التاريخ، أو الكاتب..." aria-label="بحث في الفوائد واللطائف" />
       </div>
-    </article>
+
+      <div id="itemsContainer" class="items-list"></div>
+    </section>
   </main>
-
-  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite">تم نسخ الرابط</div>
 
   <footer class="site-footer">
     <div class="container footer-content">
-      <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله صلى الله عليه وسلم</p>
+      <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله ﷺ</p>
     </div>
   </footer>
 
@@ -241,207 +246,47 @@
   <script>
     (function () {
       const items = typeof allFawaid !== "undefined" ? allFawaid : [];
-      const params = new URLSearchParams(window.location.search);
-      const id = (params.get("id") || "").trim();
+      const container = document.getElementById("itemsContainer");
+      const searchInput = document.getElementById("searchInput");
 
-      const readerCard = document.querySelector(".reader-card");
-      const readerActions = document.querySelector(".reader-actions");
-      const titleEl = document.getElementById("itemTitle");
-      const metaEl = document.getElementById("itemMeta");
-      const contentEl = document.getElementById("itemContent");
-      const shareBtn = document.getElementById("shareBtn");
-      const toastEl = document.getElementById("toastMsg");
-
-      let currentTitle = document.title;
-
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          toastEl.classList.remove("show");
-        }, 2600);
-      }
-
-      function renderMeta(author, date) {
-        const parts = [];
-        if (author) parts.push(`<span><i class="fa-solid fa-user-pen"></i> ${author}</span>`);
-        if (date) parts.push(`<span><i class="fa-regular fa-calendar-days"></i> ${date}</span>`);
-        metaEl.innerHTML = parts.join("");
-      }
-
-      function renderNotFound(message) {
-        titleEl.textContent = "المادة غير موجودة (not-found)";
-        document.title = "المادة غير موجودة - الراقي بسام المشرقي";
-        currentTitle = document.title;
-        metaEl.innerHTML = "";
-        contentEl.innerHTML = `<div class="empty-state">${message}</div>`;
-      }
-
-      function checkElementFullVisibility() {
-        const targetEl = readerActions || readerCard;
-        if (!targetEl || !shareBtn) return;
-
-        const rect = targetEl.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        const isFullyVisible =
-          rect.height > 0 &&
-          rect.top >= -2 &&
-          rect.bottom <= vh + 2;
-
-        if (isFullyVisible) {
-          shareBtn.classList.add("visible-share");
-        } else {
-          shareBtn.classList.remove("visible-share");
-        }
-      }
-
-      function initFullVisibilityShareButton() {
-        const targetEl = readerActions || readerCard;
-        if (!targetEl || !shareBtn) return;
-
-        if ("IntersectionObserver" in window) {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                const rect = entry.boundingClientRect;
-                const vh = window.innerHeight || document.documentElement.clientHeight;
-                const fullyVisible =
-                  entry.isIntersecting &&
-                  entry.intersectionRatio >= 0.95 &&
-                  rect.top >= -2 &&
-                  rect.bottom <= vh + 2;
-
-                if (fullyVisible) {
-                  shareBtn.classList.add("visible-share");
-                } else {
-                  shareBtn.classList.remove("visible-share");
-                }
-              });
-            },
-            { threshold: [0, 0.95, 1] }
-          );
-          observer.observe(targetEl);
-        }
-
-        window.addEventListener("scroll", checkElementFullVisibility, { passive: true });
-        window.addEventListener("resize", checkElementFullVisibility, { passive: true });
-        checkElementFullVisibility();
-      }
-
-      async function copyFallback(text) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-            return true;
-          }
-        } catch (_) {}
-
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try {
-          ok = document.execCommand("copy");
-        } catch (_) {
-          ok = false;
-        }
-        document.body.removeChild(ta);
-        return ok;
-      }
-
-      shareBtn.addEventListener("click", async () => {
-        const shareUrl = window.location.href;
-        const shareTitle = currentTitle;
-
-        if (navigator.share) {
-          try {
-            await navigator.share({
-              title: shareTitle,
-              text: shareTitle,
-              url: shareUrl
-            });
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") {
-              const copied = await copyFallback(`${shareTitle}\n${shareUrl}`);
-              if (copied) showToast("تم نسخ الرابط");
-              return;
-            }
-          }
-        }
-
-        const copied = await copyFallback(`${shareTitle}\n${shareUrl}`);
-        if (copied) showToast("تم نسخ الرابط");
-      });
-
-      initFullVisibilityShareButton();
-
-      if (!id) {
-        renderNotFound("لم يتم تحديد معرّف الفائدة المطلوب في الرابط.");
-        checkElementFullVisibility();
-        return;
-      }
-
-      const fallbackItem = items.find((entry) => entry.id === id) || null;
-      if (fallbackItem) {
-        titleEl.textContent = fallbackItem.title || "فائدة";
-        document.title = `${fallbackItem.title} - الفوائد واللطائف`;
-        currentTitle = fallbackItem.title || document.title;
-        renderMeta(fallbackItem.author, fallbackItem.date);
-      }
-
-      fetch("data/fawaid/" + encodeURIComponent(id) + ".json")
-        .then((res) => {
-          if (!res.ok) throw new Error("not-found");
-          return res.json();
-        })
-        .then((data) => {
-          const finalTitle = data.title || (fallbackItem && fallbackItem.title) || "فائدة";
-          const finalAuthor = data.author || (fallbackItem && fallbackItem.author) || "";
-          const finalDate = data.date || (fallbackItem && fallbackItem.date) || "";
-          const finalContent = data.content || (fallbackItem && fallbackItem.snippet ? `<p>${fallbackItem.snippet}</p>` : "");
-
-          titleEl.textContent = finalTitle;
-          document.title = `${finalTitle} - الفوائد واللطائف`;
-          currentTitle = finalTitle;
-          renderMeta(finalAuthor, finalDate);
-
-          if (finalContent) {
-            contentEl.innerHTML = finalContent;
-          } else {
-            renderNotFound("تعذر العثور على محتوى هذه الفائدة (not-found).");
-          }
-          checkElementFullVisibility();
-        })
-        .catch(() => {
-          if (fallbackItem && fallbackItem.snippet) {
-            contentEl.innerHTML = `<p>${fallbackItem.snippet}</p>`;
-          } else {
-            renderNotFound("تعذر العثور على ملف الفائدة المطلوب أو أن المعرّف غير صحيح (not-found).");
-          }
-          checkElementFullVisibility();
+      function renderItems(query) {
+        const q = (query || "").trim().toLowerCase();
+        const filtered = items.filter((item) => {
+          const hay = [
+            item.title || "",
+            item.snippet || "",
+            item.date || "",
+            item.author || ""
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
         });
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="empty-state">لا توجد مواد مطابقة لبحثك في هذا القسم.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map((item) => {
+          const readUrl = "read-fawaid.html?id=" + encodeURIComponent(item.id);
+          return `
+            <article class="item-card">
+              <h3 class="item-title"><a href="${readUrl}">${item.title}</a></h3>
+              <div class="item-meta">
+                ${item.author ? `<span><i class="fa-solid fa-user-pen"></i> ${item.author}</span>` : ""}
+                ${item.date ? `<span><i class="fa-regular fa-calendar-days"></i> ${item.date}</span>` : ""}
+              </div>
+              <p class="item-snippet">${item.snippet || ""}</p>
+              <div class="card-actions">
+                <a href="${readUrl}" class="read-more-btn">قراءة الفائدة <i class="fa-solid fa-arrow-left"></i></a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderItems("");
+      searchInput.addEventListener("input", (e) => renderItems(e.target.value));
     })();
   </script>
 </body>
   </html>
-  /div>
-            `;
-          }
-
-          if (actionLink) {
-            actionLink.setAttribute("href", readUrl);
-            actionLink.className = "btn-primary action-link";
-            actionLink.textContent = "قراءة المادة كاملة";
-          }
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
