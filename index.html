@@ -81,7 +81,7 @@
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 18px;
     }
-    .card, .item-card {
+    .card {
       background: #ffffff;
       border: 1px solid #e2ece6;
       border-radius: 10px;
@@ -139,16 +139,17 @@
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 7px;
       transition: 0.2s ease;
     }
     .btn-primary {
-      background-color: #184d32;
-      color: #ffffff;
+      background-color: #184d32 !important;
+      color: #ffffff !important;
+      border: 1px solid #184d32 !important;
     }
     .btn-primary:hover {
-      background-color: #123b26;
+      background-color: #123b26 !important;
     }
     .btn-secondary {
       background-color: #eef7f2;
@@ -158,32 +159,9 @@
     .btn-secondary:hover {
       background-color: #dff0e7;
     }
-
-    /* زر المشاركة يظهر فقط عندما يكون العنصر ظاهراً بالكامل */
     .share-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background-color: #fdf8ef;
-      color: #976414;
-      border: 1px solid #d69e2e;
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
+      display: none !important;
     }
-    .share-btn.visible-share {
-      display: inline-flex;
-    }
-    .share-btn:hover {
-      background-color: #b7791f;
-      color: #ffffff;
-      border-color: #b7791f;
-    }
-
     .site-footer {
       margin-top: 40px;
       padding: 20px;
@@ -193,27 +171,6 @@
       font-size: 15px;
       font-weight: 700;
       color: #184d32;
-    }
-    .share-toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translate(-50%, 14px);
-      background-color: #184d32;
-      color: #ffffff;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 9999;
-    }
-    .share-toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
     }
   </style>
 </head>
@@ -243,7 +200,7 @@
           <div class="latest-slot"></div>
         </div>
         <div class="card-actions">
-          <a href="articles.html" class="btn-secondary">تصفح المقالات ←</a>
+          <a href="articles.html" class="btn-secondary action-link">تصفح المقالات ←</a>
         </div>
       </div>
 
@@ -254,7 +211,7 @@
           <div class="latest-slot"></div>
         </div>
         <div class="card-actions">
-          <a href="mujarabbat.html" class="btn-secondary">تصفح المجربات ←</a>
+          <a href="mujarabbat.html" class="btn-secondary action-link">تصفح المجربات ←</a>
         </div>
       </div>
 
@@ -265,7 +222,7 @@
           <div class="latest-slot"></div>
         </div>
         <div class="card-actions">
-          <a href="fawaid.html" class="btn-secondary">تصفح الفوائد واللطائف ←</a>
+          <a href="fawaid.html" class="btn-secondary action-link">تصفح الفوائد واللطائف ←</a>
         </div>
       </div>
 
@@ -276,7 +233,7 @@
           <div class="latest-slot"></div>
         </div>
         <div class="card-actions">
-          <a href="ruqya-fatwas.html" class="btn-secondary">تصفح فتاوى الرقى والعلاجات ←</a>
+          <a href="ruqya-fatwas.html" class="btn-secondary action-link">تصفح فتاوى الرقى والعلاجات ←</a>
         </div>
       </div>
     </div>
@@ -286,98 +243,11 @@
     لا تنس أن تصلي وتسلم على رسول الله صلى الله عليه وسلم
   </footer>
 
-  <div id="shareToast" class="share-toast" role="status" aria-live="polite">تم نسخ الرابط</div>
-
   <script src="articles.js"></script>
   <script src="mujarabbat.js"></script>
   <script src="fawaid.js"></script>
   <script src="ruqya-fatwas.js"></script>
   <script>
-    function showToast(msg) {
-      const toast = document.getElementById("shareToast");
-      if (!toast) return;
-      toast.textContent = msg || "تم نسخ الرابط";
-      toast.classList.remove("show");
-      void toast.offsetWidth;
-      toast.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2200);
-    }
-
-    async function shareItem(title, relativeUrl) {
-      const url = new URL(relativeUrl, window.location.href).href;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: title, text: title, url: url });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-      const combinedText = `${title}\n${url}`;
-      let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(combinedText);
-          copied = true;
-        } catch (_) {
-          copied = false;
-        }
-      }
-      if (!copied) {
-        const ta = document.createElement("textarea");
-        ta.value = combinedText;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
-        document.body.removeChild(ta);
-      }
-      if (copied) showToast("تم نسخ الرابط");
-    }
-
-    /* تعميم إظهار زر المشاركة فقط عند ظهور العنصر كاملاً في الشاشة */
-    function initFullVisibilityShareButtons(rootSelector) {
-      const elements = document.querySelectorAll(rootSelector || ".card, .item-card, .content-box");
-      if (!elements.length) return;
-
-      elements.forEach((el) => {
-        const shareBtn = el.querySelector(".share-btn");
-        if (!shareBtn) return;
-
-        if (!("IntersectionObserver" in window)) {
-          shareBtn.classList.add("visible-share");
-          return;
-        }
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const rect = entry.boundingClientRect;
-              const vh = window.innerHeight || document.documentElement.clientHeight;
-              const fitsAndFullyVisible =
-                entry.isIntersecting &&
-                entry.intersectionRatio >= 0.99 &&
-                rect.top >= 0 &&
-                rect.bottom <= vh;
-
-              if (fitsAndFullyVisible) {
-                shareBtn.classList.add("visible-share");
-              } else {
-                shareBtn.classList.remove("visible-share");
-              }
-            });
-          },
-          { threshold: [0, 0.99, 1] }
-        );
-
-        observer.observe(el);
-      });
-    }
-
     (function () {
       const listsMap = {
         articles: typeof allArticles !== "undefined" ? allArticles : [],
@@ -390,13 +260,12 @@
         const key = card.getAttribute("data-section-key");
         const readPage = card.getAttribute("data-read-page");
         const slot = card.querySelector(".latest-slot");
-        const actions = card.querySelector(".card-actions");
+        const actionLink = card.querySelector(".action-link");
         const list = listsMap[key];
 
         if (Array.isArray(list) && list.length > 0) {
           const latest = list[0];
           const readUrl = `${readPage}?id=${encodeURIComponent(latest.id)}`;
-          const safeTitle = String(latest.title || "").replace(/"/g, "&quot;");
 
           if (slot) {
             slot.innerHTML = `
@@ -412,20 +281,15 @@
             `;
           }
 
-          if (actions && !actions.querySelector(".share-btn")) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "share-btn";
-            btn.innerHTML = `<i class="fa-solid fa-share-nodes"></i><span>مشاركة</span>`;
-            btn.onclick = () => shareItem(latest.title || "", readUrl);
-            actions.appendChild(btn);
+          if (actionLink) {
+            actionLink.setAttribute("href", readUrl);
+            actionLink.className = "btn-primary action-link";
+            actionLink.textContent = "قراءة المادة كاملة";
           }
         }
       });
-
-      initFullVisibilityShareButtons(".card");
     })();
   </script>
 </body>
-  </html>
-                                     
+            </html>
+  
