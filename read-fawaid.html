@@ -137,7 +137,7 @@
       background-color: #123b26 !important;
     }
 
-    /* زر المشاركة أمام زر العودة للخلف يظهر فقط عند ظهور العنصر كاملاً في الشاشة */
+    /* زر المشاركة أمام زر العودة للخلف يظهر عند ظهور العنصر/نهايته كاملاً في الشاشة */
     .share-btn {
       display: none !important;
       background-color: #fdf8ef !important;
@@ -245,6 +245,7 @@
       const id = (params.get("id") || "").trim();
 
       const readerCard = document.querySelector(".reader-card");
+      const readerActions = document.querySelector(".reader-actions");
       const titleEl = document.getElementById("itemTitle");
       const metaEl = document.getElementById("itemMeta");
       const contentEl = document.getElementById("itemContent");
@@ -277,35 +278,55 @@
         contentEl.innerHTML = `<div class="empty-state">${message}</div>`;
       }
 
-      function initFullVisibilityShareButton() {
-        if (!readerCard || !shareBtn) return;
-        if (!("IntersectionObserver" in window)) {
+      function checkElementFullVisibility() {
+        const targetEl = readerActions || readerCard;
+        if (!targetEl || !shareBtn) return;
+
+        const rect = targetEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const isFullyVisible =
+          rect.height > 0 &&
+          rect.top >= -2 &&
+          rect.bottom <= vh + 2;
+
+        if (isFullyVisible) {
           shareBtn.classList.add("visible-share");
-          return;
+        } else {
+          shareBtn.classList.remove("visible-share");
+        }
+      }
+
+      function initFullVisibilityShareButton() {
+        const targetEl = readerActions || readerCard;
+        if (!targetEl || !shareBtn) return;
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const rect = entry.boundingClientRect;
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                const fullyVisible =
+                  entry.isIntersecting &&
+                  entry.intersectionRatio >= 0.95 &&
+                  rect.top >= -2 &&
+                  rect.bottom <= vh + 2;
+
+                if (fullyVisible) {
+                  shareBtn.classList.add("visible-share");
+                } else {
+                  shareBtn.classList.remove("visible-share");
+                }
+              });
+            },
+            { threshold: [0, 0.95, 1] }
+          );
+          observer.observe(targetEl);
         }
 
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const rect = entry.boundingClientRect;
-              const vh = window.innerHeight || document.documentElement.clientHeight;
-              const fitsAndFullyVisible =
-                entry.isIntersecting &&
-                entry.intersectionRatio >= 0.99 &&
-                rect.top >= 0 &&
-                rect.bottom <= vh;
-
-              if (fitsAndFullyVisible) {
-                shareBtn.classList.add("visible-share");
-              } else {
-                shareBtn.classList.remove("visible-share");
-              }
-            });
-          },
-          { threshold: [0, 0.99, 1] }
-        );
-
-        observer.observe(readerCard);
+        window.addEventListener("scroll", checkElementFullVisibility, { passive: true });
+        window.addEventListener("resize", checkElementFullVisibility, { passive: true });
+        checkElementFullVisibility();
       }
 
       async function copyFallback(text) {
@@ -362,6 +383,7 @@
 
       if (!id) {
         renderNotFound("لم يتم تحديد معرّف الفائدة المطلوب في الرابط.");
+        checkElementFullVisibility();
         return;
       }
 
@@ -394,6 +416,7 @@
           } else {
             renderNotFound("تعذر العثور على محتوى هذه الفائدة (not-found).");
           }
+          checkElementFullVisibility();
         })
         .catch(() => {
           if (fallbackItem && fallbackItem.snippet) {
@@ -401,9 +424,10 @@
           } else {
             renderNotFound("تعذر العثور على ملف الفائدة المطلوب أو أن المعرّف غير صحيح (not-found).");
           }
+          checkElementFullVisibility();
         });
     })();
   </script>
 </body>
-  </html>
-  
+      </html>
+          
