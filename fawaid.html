@@ -168,44 +168,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background-color: #184d32;
-      color: #ffffff;
+      background-color: #184d32 !important;
+      color: #ffffff !important;
       text-decoration: none;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 7px;
       font-size: 13.5px;
       font-weight: 600;
       transition: 0.2s ease;
     }
     .read-more-btn:hover {
-      background-color: #123b26;
+      background-color: #123b26 !important;
     }
-
-    /* زر المشاركة يظهر فقط عندما يكون العنصر ظاهراً بالكامل */
-    .share-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background-color: #fdf8ef;
-      color: #976414;
-      border: 1px solid #d69e2e;
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-    .share-btn.visible-share {
-      display: inline-flex;
-    }
-    .share-btn:hover {
-      background-color: #b7791f;
-      color: #ffffff;
-      border-color: #b7791f;
-    }
-
     .empty-state {
       text-align: center;
       padding: 24px;
@@ -225,27 +199,6 @@
     }
     .duaa-line {
       margin: 0;
-    }
-    .share-toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translate(-50%, 14px);
-      background-color: #184d32;
-      color: #ffffff;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 9999;
-    }
-    .share-toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
     }
   </style>
 </head>
@@ -289,100 +242,8 @@
     </div>
   </footer>
 
-  <div id="shareToast" class="share-toast" role="status" aria-live="polite">تم نسخ الرابط</div>
-
   <script src="fawaid.js"></script>
   <script>
-    let _shareObservers = [];
-
-    function showToast(msg) {
-      const toast = document.getElementById("shareToast");
-      if (!toast) return;
-      toast.textContent = msg || "تم نسخ الرابط";
-      toast.classList.remove("show");
-      void toast.offsetWidth;
-      toast.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2200);
-    }
-
-    async function shareItem(title, relativeUrl) {
-      const url = new URL(relativeUrl, window.location.href).href;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: title, text: title, url: url });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-      const combinedText = `${title}\n${url}`;
-      let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(combinedText);
-          copied = true;
-        } catch (_) {
-          copied = false;
-        }
-      }
-      if (!copied) {
-        const ta = document.createElement("textarea");
-        ta.value = combinedText;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
-        document.body.removeChild(ta);
-      }
-      if (copied) showToast("تم نسخ الرابط");
-    }
-
-    function initFullVisibilityShareButtons(rootSelector) {
-      _shareObservers.forEach((obs) => obs.disconnect());
-      _shareObservers = [];
-
-      const elements = document.querySelectorAll(rootSelector || ".item-card");
-      if (!elements.length) return;
-
-      elements.forEach((el) => {
-        const shareBtn = el.querySelector(".share-btn");
-        if (!shareBtn) return;
-
-        if (!("IntersectionObserver" in window)) {
-          shareBtn.classList.add("visible-share");
-          return;
-        }
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const rect = entry.boundingClientRect;
-              const vh = window.innerHeight || document.documentElement.clientHeight;
-              const fitsAndFullyVisible =
-                entry.isIntersecting &&
-                entry.intersectionRatio >= 0.99 &&
-                rect.top >= 0 &&
-                rect.bottom <= vh;
-
-              if (fitsAndFullyVisible) {
-                shareBtn.classList.add("visible-share");
-              } else {
-                shareBtn.classList.remove("visible-share");
-              }
-            });
-          },
-          { threshold: [0, 0.99, 1] }
-        );
-
-        observer.observe(el);
-        _shareObservers.push(observer);
-      });
-    }
-
     (function () {
       const items = typeof allFawaid !== "undefined" ? allFawaid : [];
       const container = document.getElementById("itemsContainer");
@@ -402,13 +263,11 @@
 
         if (!filtered.length) {
           container.innerHTML = '<div class="empty-state">لا توجد مواد مطابقة لبحثك في هذا القسم.</div>';
-          initFullVisibilityShareButtons(".item-card");
           return;
         }
 
         container.innerHTML = filtered.map((item) => {
           const readUrl = "read-fawaid.html?id=" + encodeURIComponent(item.id);
-          const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
           return `
             <article class="item-card">
               <h3 class="item-title"><a href="${readUrl}">${item.title}</a></h3>
@@ -419,16 +278,10 @@
               <p class="item-snippet">${item.snippet || ""}</p>
               <div class="card-actions">
                 <a href="${readUrl}" class="read-more-btn">قراءة الفائدة <i class="fa-solid fa-arrow-left"></i></a>
-                <button type="button" class="share-btn" onclick="shareItem(&quot;${safeTitle}&quot;, &quot;${readUrl}&quot;)">
-                  <i class="fa-solid fa-share-nodes"></i>
-                  <span>مشاركة</span>
-                </button>
               </div>
             </article>
           `;
         }).join("");
-
-        initFullVisibilityShareButtons(".item-card");
       }
 
       renderItems("");
@@ -437,4 +290,4 @@
   </script>
 </body>
   </html>
-  
+        
