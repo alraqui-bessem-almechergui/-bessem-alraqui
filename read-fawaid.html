@@ -239,6 +239,10 @@
 
   <script src="fawaid.js"></script>
   <script>
+    function normalizeHijriDate(dateStr) {
+      return String(dateStr || "").replace(/(^|[^\d])1\s+رجب/g, "$12 رجب");
+    }
+
     (function () {
       const items = typeof allFawaid !== "undefined" ? allFawaid : [];
       const params = new URLSearchParams(window.location.search);
@@ -264,9 +268,10 @@
       }
 
       function renderMeta(author, date) {
+        const formattedDate = normalizeHijriDate(date);
         const parts = [];
         if (author) parts.push(`<span><i class="fa-solid fa-user-pen"></i> ${author}</span>`);
-        if (date) parts.push(`<span><i class="fa-regular fa-calendar-days"></i> ${date}</span>`);
+        if (formattedDate) parts.push(`<span><i class="fa-regular fa-calendar-days"></i> ${formattedDate}</span>`);
         metaEl.innerHTML = parts.join("");
       }
 
@@ -393,6 +398,9 @@
         document.title = `${fallbackItem.title} - الفوائد واللطائف`;
         currentTitle = fallbackItem.title || document.title;
         renderMeta(fallbackItem.author, fallbackItem.date);
+        if (fallbackItem.content) {
+          contentEl.innerHTML = fallbackItem.content;
+        }
       }
 
       fetch("data/fawaid/" + encodeURIComponent(id) + ".json")
@@ -404,7 +412,10 @@
           const finalTitle = data.title || (fallbackItem && fallbackItem.title) || "فائدة";
           const finalAuthor = data.author || (fallbackItem && fallbackItem.author) || "";
           const finalDate = data.date || (fallbackItem && fallbackItem.date) || "";
-          const finalContent = data.content || (fallbackItem && fallbackItem.snippet ? `<p>${fallbackItem.snippet}</p>` : "");
+          const finalContent =
+            data.content ||
+            (fallbackItem && fallbackItem.content) ||
+            (fallbackItem && fallbackItem.snippet ? `<p>${fallbackItem.snippet}</p>` : "");
 
           titleEl.textContent = finalTitle;
           document.title = `${finalTitle} - الفوائد واللطائف`;
@@ -419,7 +430,9 @@
           checkElementFullVisibility();
         })
         .catch(() => {
-          if (fallbackItem && fallbackItem.snippet) {
+          if (fallbackItem && fallbackItem.content) {
+            contentEl.innerHTML = fallbackItem.content;
+          } else if (fallbackItem && fallbackItem.snippet) {
             contentEl.innerHTML = `<p>${fallbackItem.snippet}</p>`;
           } else {
             renderNotFound("تعذر العثور على ملف الفائدة المطلوب أو أن المعرّف غير صحيح (not-found).");
@@ -429,4 +442,5 @@
     })();
   </script>
 </body>
-  </html>
+        </html>
+  
