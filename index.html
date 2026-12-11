@@ -72,11 +72,11 @@
     .section-heading {
       font-size: 20px;
       color: #184d32;
-      margin: 28px 0 16px;
+      margin: 12px 0 18px;
       padding-bottom: 8px;
       border-bottom: 2px solid #d1e7db;
     }
-    .items-grid, .sections-grid {
+    .sections-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 18px;
@@ -87,41 +87,50 @@
       border-radius: 10px;
       padding: 20px;
       box-shadow: 0 2px 8px rgba(24, 77, 50, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .item-section-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
+    .card-title {
+      font-size: 19px;
       color: #184d32;
-      background-color: #e6f3ec;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .item-title, .card-title {
-      font-size: 18px;
-      color: #111827;
       margin: 0 0 8px;
       line-height: 1.5;
     }
-    .item-meta {
-      font-size: 13px;
-      color: #6b7280;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .item-snippet, .card-desc {
+    .card-desc {
       font-size: 14px;
       color: #374151;
       margin-bottom: 14px;
+    }
+    .latest-in-section {
+      background-color: #f3f9f5;
+      border-right: 3px solid #184d32;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .latest-in-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #184d32;
+      margin-bottom: 4px;
+    }
+    .latest-in-section-title {
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    .latest-in-section-meta {
+      font-size: 12px;
+      color: #6b7280;
     }
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
+      margin-top: auto;
     }
     .btn-primary, .btn-secondary {
       display: inline-flex;
@@ -149,8 +158,10 @@
     .btn-secondary:hover {
       background-color: #dff0e7;
     }
+
+    /* زر المشاركة يظهر فقط عندما يكون العنصر ظاهراً بالكامل */
     .share-btn {
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 6px;
       background-color: #fdf8ef;
@@ -164,11 +175,15 @@
       cursor: pointer;
       transition: 0.2s ease;
     }
+    .share-btn.visible-share {
+      display: inline-flex;
+    }
     .share-btn:hover {
       background-color: #b7791f;
       color: #ffffff;
       border-color: #b7791f;
     }
+
     .site-footer {
       margin-top: 40px;
       padding: 20px;
@@ -219,38 +234,47 @@
   </header>
 
   <main class="container">
-    <h2 class="section-heading">أحدث المواد المضافة</h2>
-    <div id="latest-items-container" class="items-grid"></div>
-
     <h2 class="section-heading">أقسام المنصة</h2>
-    <div class="sections-grid">
-      <div class="card">
-        <h3 class="card-title">المقالات</h3>
-        <p class="card-desc">مقالات علمية وتأصيلية في الرقية الشرعية وضوابطها.</p>
+    <div class="sections-grid" id="sections-container">
+      <div class="card" data-section-key="articles" data-read-page="read-article.html">
+        <div>
+          <h3 class="card-title">المقالات</h3>
+          <p class="card-desc">مقالات علمية وتأصيلية في الرقية الشرعية وضوابطها.</p>
+          <div class="latest-slot"></div>
+        </div>
         <div class="card-actions">
           <a href="articles.html" class="btn-secondary">تصفح المقالات ←</a>
         </div>
       </div>
 
-      <div class="card">
-        <h3 class="card-title">المجربات</h3>
-        <p class="card-desc">نقولات وفوائد وتجارب مضبوطة في باب الاستشفاء والدعاء والرقية.</p>
+      <div class="card" data-section-key="mujarabbat" data-read-page="read-mujarabbat.html">
+        <div>
+          <h3 class="card-title">المجربات</h3>
+          <p class="card-desc">نقولات وفوائد وتجارب مضبوطة في باب الاستشفاء والدعاء والرقية.</p>
+          <div class="latest-slot"></div>
+        </div>
         <div class="card-actions">
           <a href="mujarabbat.html" class="btn-secondary">تصفح المجربات ←</a>
         </div>
       </div>
 
-      <div class="card">
-        <h3 class="card-title">الفوائد واللطائف</h3>
-        <p class="card-desc">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
+      <div class="card" data-section-key="fawaid" data-read-page="read-fawaid.html">
+        <div>
+          <h3 class="card-title">الفوائد واللطائف</h3>
+          <p class="card-desc">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
+          <div class="latest-slot"></div>
+        </div>
         <div class="card-actions">
           <a href="fawaid.html" class="btn-secondary">تصفح الفوائد واللطائف ←</a>
         </div>
       </div>
 
-      <div class="card">
-        <h3 class="card-title">فتاوى الرقى والعلاجات</h3>
-        <p class="card-desc">مسائل وفتاوى وأحكام متعلقة بالرقى والعلاجات الشرعية.</p>
+      <div class="card" data-section-key="ruqyaFatwas" data-read-page="read-ruqya-fatwas.html">
+        <div>
+          <h3 class="card-title">فتاوى الرقى والعلاجات</h3>
+          <p class="card-desc">مسائل وفتاوى وأحكام متعلقة بالرقى والعلاجات الشرعية.</p>
+          <div class="latest-slot"></div>
+        </div>
         <div class="card-actions">
           <a href="ruqya-fatwas.html" class="btn-secondary">تصفح فتاوى الرقى والعلاجات ←</a>
         </div>
@@ -315,56 +339,93 @@
       if (copied) showToast("تم نسخ الرابط");
     }
 
-    (function () {
-      const container = document.getElementById("latest-items-container");
-      const sources = [
-        { list: typeof allArticles !== "undefined" ? allArticles : [], label: "المقالات", readPage: "read-article.html" },
-        { list: typeof allMujarrabat !== "undefined" ? allMujarrabat : [], label: "المجربات", readPage: "read-mujarabbat.html" },
-        { list: typeof allFawaid !== "undefined" ? allFawaid : [], label: "الفوائد واللطائف", readPage: "read-fawaid.html" },
-        { list: typeof allRuqyaFatwas !== "undefined" ? allRuqyaFatwas : [], label: "فتاوى الرقى والعلاجات", readPage: "read-ruqya-fatwas.html" }
-      ];
+    /* تعميم إظهار زر المشاركة فقط عند ظهور العنصر كاملاً في الشاشة */
+    function initFullVisibilityShareButtons(rootSelector) {
+      const elements = document.querySelectorAll(rootSelector || ".card, .item-card, .content-box");
+      if (!elements.length) return;
 
-      const latestCards = [];
-      sources.forEach((src) => {
-        if (Array.isArray(src.list) && src.list.length > 0) {
-          src.list.slice(0, 3).forEach((entry) => {
-            latestCards.push({ ...entry, sectionLabel: src.label, readPage: src.readPage });
-          });
+      elements.forEach((el) => {
+        const shareBtn = el.querySelector(".share-btn");
+        if (!shareBtn) return;
+
+        if (!("IntersectionObserver" in window)) {
+          shareBtn.classList.add("visible-share");
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const rect = entry.boundingClientRect;
+              const vh = window.innerHeight || document.documentElement.clientHeight;
+              const fitsAndFullyVisible =
+                entry.isIntersecting &&
+                entry.intersectionRatio >= 0.99 &&
+                rect.top >= 0 &&
+                rect.bottom <= vh;
+
+              if (fitsAndFullyVisible) {
+                shareBtn.classList.add("visible-share");
+              } else {
+                shareBtn.classList.remove("visible-share");
+              }
+            });
+          },
+          { threshold: [0, 0.99, 1] }
+        );
+
+        observer.observe(el);
+      });
+    }
+
+    (function () {
+      const listsMap = {
+        articles: typeof allArticles !== "undefined" ? allArticles : [],
+        mujarabbat: typeof allMujarrabat !== "undefined" ? allMujarrabat : [],
+        fawaid: typeof allFawaid !== "undefined" ? allFawaid : [],
+        ruqyaFatwas: typeof allRuqyaFatwas !== "undefined" ? allRuqyaFatwas : []
+      };
+
+      document.querySelectorAll(".card[data-section-key]").forEach((card) => {
+        const key = card.getAttribute("data-section-key");
+        const readPage = card.getAttribute("data-read-page");
+        const slot = card.querySelector(".latest-slot");
+        const actions = card.querySelector(".card-actions");
+        const list = listsMap[key];
+
+        if (Array.isArray(list) && list.length > 0) {
+          const latest = list[0];
+          const readUrl = `${readPage}?id=${encodeURIComponent(latest.id)}`;
+          const safeTitle = String(latest.title || "").replace(/"/g, "&quot;");
+
+          if (slot) {
+            slot.innerHTML = `
+              <div class="latest-in-section">
+                <div class="latest-in-section-label">أحدث مادة في القسم:</div>
+                <div class="latest-in-section-title">
+                  <a href="${readUrl}" style="color:#111827;text-decoration:none;">${latest.title}</a>
+                </div>
+                <div class="latest-in-section-meta">
+                  ${latest.author ? latest.author : ""}${latest.author && latest.date ? " • " : ""}${latest.date ? latest.date : ""}
+                </div>
+              </div>
+            `;
+          }
+
+          if (actions && !actions.querySelector(".share-btn")) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "share-btn";
+            btn.innerHTML = `<i class="fa-solid fa-share-nodes"></i><span>مشاركة</span>`;
+            btn.onclick = () => shareItem(latest.title || "", readUrl);
+            actions.appendChild(btn);
+          }
         }
       });
 
-      if (latestCards.length === 0) {
-        container.innerHTML = '<div class="item-card"><p class="item-snippet">لا توجد مواد منشورة بعد.</p></div>';
-        return;
-      }
-
-      container.innerHTML = latestCards
-        .map((item) => {
-          const readUrl = `${item.readPage}?id=${encodeURIComponent(item.id)}`;
-          const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
-          return `
-            <article class="item-card">
-              <span class="item-section-tag">${item.sectionLabel}</span>
-              <h3 class="item-title">${item.title}</h3>
-              <div class="item-meta">
-                <span>${item.author || ""}</span>
-                ${item.author && item.date ? "<span>•</span>" : ""}
-                <span>${item.date || ""}</span>
-              </div>
-              <p class="item-snippet">${item.snippet || ""}</p>
-              <div class="card-actions">
-                <a href="${readUrl}" class="btn-primary">قراءة المادة كاملة</a>
-                <button type="button" class="share-btn" onclick="shareItem(&quot;${safeTitle}&quot;, &quot;${readUrl}&quot;)">
-                  <i class="fa-solid fa-share-nodes"></i>
-                  <span>مشاركة</span>
-                </button>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+      initFullVisibilityShareButtons(".card");
     })();
   </script>
 </body>
   </html>
-        
+                                     
