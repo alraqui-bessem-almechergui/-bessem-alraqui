@@ -105,7 +105,7 @@
     .latest-in-section {
       background-color: #f3f9f5;
       border-right: 3px solid #184d32;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 6px;
       margin-bottom: 14px;
       font-size: 13.5px;
@@ -118,12 +118,21 @@
     }
     .latest-in-section-title {
       font-weight: 700;
+      font-size: 15px;
       color: #111827;
       margin-bottom: 4px;
+      line-height: 1.5;
     }
     .latest-in-section-meta {
       font-size: 12px;
       color: #6b7280;
+      margin-bottom: 8px;
+    }
+    .latest-in-section-snippet {
+      font-size: 13.5px;
+      color: #374151;
+      line-height: 1.75;
+      margin: 0;
     }
     .card-actions {
       display: flex;
@@ -277,6 +286,7 @@
                 <div class="latest-in-section-meta">
                   ${latest.author ? latest.author : ""}${latest.author && latest.date ? " • " : ""}${latest.date ? latest.date : ""}
                 </div>
+                ${latest.snippet ? `<p class="latest-in-section-snippet">${latest.snippet}</p>` : ""}
               </div>
             `;
           }
@@ -291,5 +301,5 @@
     })();
   </script>
 </body>
-            </html>
+  </html>
   
