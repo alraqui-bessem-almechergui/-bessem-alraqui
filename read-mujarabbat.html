@@ -22,8 +22,6 @@
         <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
         <a href="articles.html" class="nav-link"><i class="fa-solid fa-feather-pointed"></i> المقالات</a>
         <a href="mujarabbat.html" class="nav-link active"><i class="fa-solid fa-book-open"></i> المجربات</a>
-        <a href="fawaid.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> الفوائد واللطائف</a>
-        <a href="ruqya-fatwas.html" class="nav-link"><i class="fa-solid fa-scale-balanced"></i> فتاوى الرقى والعلاجات</a>
       </nav>
     </div>
   </header>
@@ -37,8 +35,8 @@
       </div>
 
       <div class="reader-actions">
-        <a href="mujarabbat.html" class="action-btn back-section-btn"><i class="fa-solid fa-arrow-right"></i> العودة إلى المجربات</a>
         <button type="button" id="shareBtn" class="action-btn share-btn"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
+        <a href="mujarabbat.html" class="action-btn back-section-btn"><i class="fa-solid fa-arrow-right"></i> العودة إلى المجربات</a>
       </div>
     </article>
   </main>
@@ -53,11 +51,17 @@
 
   <script src="mujarabbat.js"></script>
   <script>
+    function normalizeHijriDate(dateStr) {
+      return String(dateStr || "").replace(/(^|[^\d])1\s+رجب/g, "$12 رجب");
+    }
+
     (function () {
       const items = typeof allMujarrabat !== "undefined" ? allMujarrabat : [];
       const params = new URLSearchParams(window.location.search);
       const id = (params.get("id") || "").trim();
 
+      const readerCard = document.querySelector(".reader-card");
+      const readerActions = document.querySelector(".reader-actions");
       const titleEl = document.getElementById("itemTitle");
       const metaEl = document.getElementById("itemMeta");
       const contentEl = document.getElementById("itemContent");
@@ -76,9 +80,10 @@
       }
 
       function renderMeta(author, date) {
+        const formattedDate = normalizeHijriDate(date);
         const parts = [];
         if (author) parts.push(`<span><i class="fa-solid fa-user-pen"></i> ${author}</span>`);
-        if (date) parts.push(`<span><i class="fa-regular fa-calendar-days"></i> ${date}</span>`);
+        if (formattedDate) parts.push(`<span><i class="fa-regular fa-calendar-days"></i> ${formattedDate}</span>`);
         metaEl.innerHTML = parts.join("");
       }
 
@@ -88,6 +93,57 @@
         currentTitle = document.title;
         metaEl.innerHTML = "";
         contentEl.innerHTML = `<div class="empty-state">${message}</div>`;
+      }
+
+      function checkElementFullVisibility() {
+        const targetEl = readerActions || readerCard;
+        if (!targetEl || !shareBtn) return;
+
+        const rect = targetEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const isFullyVisible =
+          rect.height > 0 &&
+          rect.top >= -2 &&
+          rect.bottom <= vh + 2;
+
+        if (isFullyVisible) {
+          shareBtn.classList.add("visible-share");
+        } else {
+          shareBtn.classList.remove("visible-share");
+        }
+      }
+
+      function initFullVisibilityShareButton() {
+        const targetEl = readerActions || readerCard;
+        if (!targetEl || !shareBtn) return;
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const rect = entry.boundingClientRect;
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                const fullyVisible =
+                  entry.isIntersecting &&
+                  entry.intersectionRatio >= 0.95 &&
+                  rect.top >= -2 &&
+                  rect.bottom <= vh + 2;
+
+                if (fullyVisible) {
+                  shareBtn.classList.add("visible-share");
+                } else {
+                  shareBtn.classList.remove("visible-share");
+                }
+              });
+            },
+            { threshold: [0, 0.95, 1] }
+          );
+          observer.observe(targetEl);
+        }
+
+        window.addEventListener("scroll", checkElementFullVisibility, { passive: true });
+        window.addEventListener("resize", checkElementFullVisibility, { passive: true });
+        checkElementFullVisibility();
       }
 
       async function copyFallback(text) {
@@ -140,8 +196,11 @@
         if (copied) showToast("تم نسخ الرابط");
       });
 
+      initFullVisibilityShareButton();
+
       if (!id) {
         renderNotFound("لم يتم تحديد معرّف المادة المطلوب في الرابط.");
+        checkElementFullVisibility();
         return;
       }
 
@@ -151,6 +210,9 @@
         document.title = `${fallbackItem.title} - المجربات`;
         currentTitle = fallbackItem.title || document.title;
         renderMeta(fallbackItem.author, fallbackItem.date);
+        if (fallbackItem.content) {
+          contentEl.innerHTML = fallbackItem.content;
+        }
       }
 
       fetch("data/mujarabbat/" + encodeURIComponent(id) + ".json")
@@ -162,7 +224,10 @@
           const finalTitle = data.title || (fallbackItem && fallbackItem.title) || "مجربة";
           const finalAuthor = data.author || (fallbackItem && fallbackItem.author) || "";
           const finalDate = data.date || (fallbackItem && fallbackItem.date) || "";
-          const finalContent = data.content || (fallbackItem && fallbackItem.snippet ? `<p>${fallbackItem.snippet}</p>` : "");
+          const finalContent =
+            data.content ||
+            (fallbackItem && fallbackItem.content) ||
+            (fallbackItem && fallbackItem.snippet ? `<p>${fallbackItem.snippet}</p>` : "");
 
           titleEl.textContent = finalTitle;
           document.title = `${finalTitle} - المجربات`;
@@ -174,16 +239,20 @@
           } else {
             renderNotFound("تعذر العثور على محتوى هذه المادة (not-found).");
           }
+          checkElementFullVisibility();
         })
         .catch(() => {
-          if (fallbackItem && fallbackItem.snippet) {
+          if (fallbackItem && fallbackItem.content) {
+            contentEl.innerHTML = fallbackItem.content;
+          } else if (fallbackItem && fallbackItem.snippet) {
             contentEl.innerHTML = `<p>${fallbackItem.snippet}</p>`;
           } else {
             renderNotFound("تعذر العثور على ملف المادة المطلوب أو أن المعرّف غير صحيح (not-found).");
           }
+          checkElementFullVisibility();
         });
     })();
   </script>
 </body>
-      </html>
-  
+    </html>
+      
