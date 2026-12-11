@@ -216,8 +216,6 @@
         <a href="index.html" class="nav-link active">الرئيسية</a>
         <a href="articles.html" class="nav-link">المقالات</a>
         <a href="mujarabbat.html" class="nav-link">المجربات</a>
-        <a href="fawaid.html" class="nav-link">الفوائد واللطائف</a>
-        <a href="ruqya-fatwas.html" class="nav-link">فتاوى الرقى والعلاجات</a>
       </nav>
     </div>
   </header>
@@ -253,28 +251,6 @@
           <a href="mujarabbat.html" class="btn-secondary action-link">تصفح المجربات ←</a>
         </div>
       </div>
-
-      <div class="card" data-section-key="fawaid" data-read-page="read-fawaid.html">
-        <div>
-          <h3 class="card-title">الفوائد واللطائف</h3>
-          <p class="card-desc">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
-          <div class="latest-slot"></div>
-        </div>
-        <div class="card-actions">
-          <a href="fawaid.html" class="btn-secondary action-link">تصفح الفوائد واللطائف ←</a>
-        </div>
-      </div>
-
-      <div class="card" data-section-key="ruqyaFatwas" data-read-page="read-ruqya-fatwas.html">
-        <div>
-          <h3 class="card-title">فتاوى الرقى والعلاجات</h3>
-          <p class="card-desc">مسائل وفتاوى وأحكام متعلقة بالرقى والعلاجات الشرعية.</p>
-          <div class="latest-slot"></div>
-        </div>
-        <div class="card-actions">
-          <a href="ruqya-fatwas.html" class="btn-secondary action-link">تصفح فتاوى الرقى والعلاجات ←</a>
-        </div>
-      </div>
     </div>
   </main>
 
@@ -284,15 +260,15 @@
 
   <script src="articles.js"></script>
   <script src="mujarabbat.js"></script>
-  <script src="fawaid.js"></script>
-  <script src="ruqya-fatwas.js"></script>
   <script>
+    function normalizeHijriDate(dateStr) {
+      return String(dateStr || "").replace(/(^|[^\d])1\s+رجب/g, "$12 رجب");
+    }
+
     (function () {
       const listsMap = {
         articles: typeof allArticles !== "undefined" ? allArticles : [],
-        mujarabbat: typeof allMujarrabat !== "undefined" ? allMujarrabat : [],
-        fawaid: typeof allFawaid !== "undefined" ? allFawaid : [],
-        ruqyaFatwas: typeof allRuqyaFatwas !== "undefined" ? allRuqyaFatwas : []
+        mujarabbat: typeof allMujarrabat !== "undefined" ? allMujarrabat : []
       };
 
       document.querySelectorAll(".card[data-section-key]").forEach((card) => {
@@ -305,6 +281,7 @@
         if (Array.isArray(list) && list.length > 0) {
           const latest = list[0];
           const readUrl = `${readPage}?id=${encodeURIComponent(latest.id)}`;
+          const formattedDate = latest.date ? normalizeHijriDate(latest.date) : "";
 
           if (slot) {
             slot.innerHTML = `
@@ -314,7 +291,7 @@
                   <a href="${readUrl}" style="color:#111827;text-decoration:none;">${latest.title}</a>
                 </div>
                 <div class="latest-in-section-meta">
-                  ${latest.author ? latest.author : ""}${latest.author && latest.date ? " • " : ""}${latest.date ? latest.date : ""}
+                  ${latest.author ? latest.author : ""}${latest.author && formattedDate ? " • " : ""}${formattedDate}
                 </div>
                 ${latest.snippet ? `<p class="latest-in-section-snippet">${latest.snippet}</p>` : ""}
               </div>
