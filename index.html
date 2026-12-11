@@ -4,20 +4,218 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الراقي بسام المشرقي — منصة الرقية الشرعية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background-color: #f8faf9;
+      color: #1f2937;
+      line-height: 1.85;
+    }
+    .site-header {
+      background-color: #184d32;
+      color: #ffffff;
+      padding: 26px 20px;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .basmala-badge {
+      font-size: 13px;
+      color: #cbe5d6;
+      margin-bottom: 6px;
+    }
+    .site-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+    .site-subtitle {
+      font-size: 14px;
+      color: #b8dac7;
+      margin: 0 0 18px;
+    }
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .nav-link.active {
+      background-color: #ffffff;
+      color: #184d32;
+      border-color: #ffffff;
+    }
+    .container {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .section-heading {
+      font-size: 20px;
+      color: #184d32;
+      margin: 28px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d1e7db;
+    }
+    .items-grid, .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .card, .item-card {
+      background: #ffffff;
+      border: 1px solid #e2ece6;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(24, 77, 50, 0.05);
+    }
+    .item-section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #184d32;
+      background-color: #e6f3ec;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .item-title, .card-title {
+      font-size: 18px;
+      color: #111827;
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .item-meta {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .item-snippet, .card-desc {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 14px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      transition: 0.2s ease;
+    }
+    .btn-primary {
+      background-color: #184d32;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #123b26;
+    }
+    .btn-secondary {
+      background-color: #eef7f2;
+      color: #184d32;
+      border: 1px solid #b9dac8;
+    }
+    .btn-secondary:hover {
+      background-color: #dff0e7;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fdf8ef;
+      color: #976414;
+      border: 1px solid #d69e2e;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .share-btn:hover {
+      background-color: #b7791f;
+      color: #ffffff;
+      border-color: #b7791f;
+    }
+    .site-footer {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #ffffff;
+      border-top: 1px solid #dcebe2;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #184d32;
+    }
+    .share-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      background-color: #184d32;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9999;
+    }
+    .share-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="basmala-badge">بسم الله الرحمن الرحيم</div>
-    <h1 class="site-title">الراقي بسام المشرقي</h1>
-    <p class="site-subtitle">منصة علمية خاصة بالرقية الشرعية وكل ما يتعلق بها</p>
-    <nav class="main-nav">
-      <a href="index.html" class="nav-link active">الرئيسية</a>
-      <a href="articles.html" class="nav-link">المقالات</a>
-      <a href="mujarabbat.html" class="nav-link">المجربات</a>
-      <a href="fawaid.html" class="nav-link">الفوائد واللطائف</a>
-      <a href="ruqya-fatwas.html" class="nav-link">فتاوى الرقى والعلاجات</a>
-    </nav>
+    <div class="header-inner">
+      <div class="basmala-badge">بسم الله الرحمن الرحيم</div>
+      <h1 class="site-title">الراقي بسام المشرقي</h1>
+      <p class="site-subtitle">منصة علمية خاصة بالرقية الشرعية وكل ما يتعلق بها</p>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">الرئيسية</a>
+        <a href="articles.html" class="nav-link">المقالات</a>
+        <a href="mujarabbat.html" class="nav-link">المجربات</a>
+        <a href="fawaid.html" class="nav-link">الفوائد واللطائف</a>
+        <a href="ruqya-fatwas.html" class="nav-link">فتاوى الرقى والعلاجات</a>
+      </nav>
+    </div>
   </header>
 
   <main class="container">
@@ -29,38 +227,94 @@
       <div class="card">
         <h3 class="card-title">المقالات</h3>
         <p class="card-desc">مقالات علمية وتأصيلية في الرقية الشرعية وضوابطها.</p>
-        <a href="articles.html" class="btn-secondary">تصفح المقالات ←</a>
+        <div class="card-actions">
+          <a href="articles.html" class="btn-secondary">تصفح المقالات ←</a>
+        </div>
       </div>
 
       <div class="card">
         <h3 class="card-title">المجربات</h3>
         <p class="card-desc">نقولات وفوائد وتجارب مضبوطة في باب الاستشفاء والدعاء والرقية.</p>
-        <a href="mujarabbat.html" class="btn-secondary">تصفح المجربات ←</a>
+        <div class="card-actions">
+          <a href="mujarabbat.html" class="btn-secondary">تصفح المجربات ←</a>
+        </div>
       </div>
 
       <div class="card">
         <h3 class="card-title">الفوائد واللطائف</h3>
         <p class="card-desc">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
-        <a href="fawaid.html" class="btn-secondary">تصفح الفوائد واللطائف ←</a>
+        <div class="card-actions">
+          <a href="fawaid.html" class="btn-secondary">تصفح الفوائد واللطائف ←</a>
+        </div>
       </div>
 
       <div class="card">
         <h3 class="card-title">فتاوى الرقى والعلاجات</h3>
         <p class="card-desc">مسائل وفتاوى وأحكام متعلقة بالرقى والعلاجات الشرعية.</p>
-        <a href="ruqya-fatwas.html" class="btn-secondary">تصفح فتاوى الرقى والعلاجات ←</a>
+        <div class="card-actions">
+          <a href="ruqya-fatwas.html" class="btn-secondary">تصفح فتاوى الرقى والعلاجات ←</a>
+        </div>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    لا تنس أن تصلي وتسلم على رسول الله ﷺ
+    لا تنس أن تصلي وتسلم على رسول الله صلى الله عليه وسلم
   </footer>
+
+  <div id="shareToast" class="share-toast" role="status" aria-live="polite">تم نسخ الرابط</div>
 
   <script src="articles.js"></script>
   <script src="mujarabbat.js"></script>
   <script src="fawaid.js"></script>
   <script src="ruqya-fatwas.js"></script>
   <script>
+    function showToast(msg) {
+      const toast = document.getElementById("shareToast");
+      if (!toast) return;
+      toast.textContent = msg || "تم نسخ الرابط";
+      toast.classList.remove("show");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    async function shareItem(title, relativeUrl) {
+      const url = new URL(relativeUrl, window.location.href).href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: title, text: title, url: url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const combinedText = `${title}\n${url}`;
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(combinedText);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = combinedText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+        document.body.removeChild(ta);
+      }
+      if (copied) showToast("تم نسخ الرابط");
+    }
+
     (function () {
       const container = document.getElementById("latest-items-container");
       const sources = [
@@ -85,24 +339,32 @@
       }
 
       container.innerHTML = latestCards
-        .map(
-          (item) => `
-          <article class="item-card">
-            <span class="item-section-tag">${item.sectionLabel}</span>
-            <h3 class="item-title">${item.title}</h3>
-            <div class="item-meta">
-              <span>${item.author || ""}</span>
-              <span>•</span>
-              <span>${item.date || ""}</span>
-            </div>
-            <p class="item-snippet">${item.snippet || ""}</p>
-            <a href="${item.readPage}?id=${encodeURIComponent(item.id)}" class="btn-primary">قراءة المادة كاملة</a>
-          </article>
-        `
-        )
+        .map((item) => {
+          const readUrl = `${item.readPage}?id=${encodeURIComponent(item.id)}`;
+          const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
+          return `
+            <article class="item-card">
+              <span class="item-section-tag">${item.sectionLabel}</span>
+              <h3 class="item-title">${item.title}</h3>
+              <div class="item-meta">
+                <span>${item.author || ""}</span>
+                ${item.author && item.date ? "<span>•</span>" : ""}
+                <span>${item.date || ""}</span>
+              </div>
+              <p class="item-snippet">${item.snippet || ""}</p>
+              <div class="card-actions">
+                <a href="${readUrl}" class="btn-primary">قراءة المادة كاملة</a>
+                <button type="button" class="share-btn" onclick="shareItem(&quot;${safeTitle}&quot;, &quot;${readUrl}&quot;)">
+                  <i class="fa-solid fa-share-nodes"></i>
+                  <span>مشاركة</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
         .join("");
     })();
   </script>
 </body>
-        </html>
-          
+  </html>
+        
