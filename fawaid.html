@@ -9,6 +9,245 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background-color: #f8faf9;
+      color: #1f2937;
+      line-height: 1.85;
+    }
+    .site-header {
+      background-color: #184d32;
+      color: #ffffff;
+      padding: 26px 20px;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #cbe5d6;
+      margin-bottom: 6px;
+    }
+    .site-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+    .site-subtitle {
+      font-size: 14px;
+      color: #b8dac7;
+      margin: 0 0 18px;
+    }
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .nav-link.active {
+      background-color: #ffffff;
+      color: #184d32;
+      border-color: #ffffff;
+    }
+    .main-content {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .archive-box {
+      background: #ffffff;
+      border: 1px solid #e2ece6;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(24, 77, 50, 0.05);
+    }
+    .archive-title {
+      font-size: 22px;
+      color: #184d32;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .archive-desc {
+      font-size: 14px;
+      color: #4b5563;
+      margin: 0 0 20px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6b7280;
+    }
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 40px 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: #184d32;
+    }
+    .items-list {
+      display: grid;
+      gap: 16px;
+    }
+    .item-card {
+      background: #ffffff;
+      border: 1px solid #e2ece6;
+      border-right: 4px solid #184d32;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .item-title {
+      font-size: 18px;
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .item-title a {
+      color: #111827;
+      text-decoration: none;
+    }
+    .item-title a:hover {
+      color: #184d32;
+    }
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+    .item-snippet {
+      font-size: 14.5px;
+      color: #374151;
+      margin: 0 0 14px;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .read-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #184d32;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+    .read-more-btn:hover {
+      background-color: #123b26;
+    }
+
+    /* زر المشاركة يظهر فقط عندما يكون العنصر ظاهراً بالكامل */
+    .share-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background-color: #fdf8ef;
+      color: #976414;
+      border: 1px solid #d69e2e;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .share-btn.visible-share {
+      display: inline-flex;
+    }
+    .share-btn:hover {
+      background-color: #b7791f;
+      color: #ffffff;
+      border-color: #b7791f;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      color: #4b5563;
+      background: #f9fbfa;
+      border-radius: 8px;
+    }
+    .site-footer {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #ffffff;
+      border-top: 1px solid #dcebe2;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #184d32;
+    }
+    .duaa-line {
+      margin: 0;
+    }
+    .share-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      background-color: #184d32;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9999;
+    }
+    .share-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -46,12 +285,104 @@
 
   <footer class="site-footer">
     <div class="container footer-content">
-      <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله ﷺ</p>
+      <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله صلى الله عليه وسلم</p>
     </div>
   </footer>
 
+  <div id="shareToast" class="share-toast" role="status" aria-live="polite">تم نسخ الرابط</div>
+
   <script src="fawaid.js"></script>
   <script>
+    let _shareObservers = [];
+
+    function showToast(msg) {
+      const toast = document.getElementById("shareToast");
+      if (!toast) return;
+      toast.textContent = msg || "تم نسخ الرابط";
+      toast.classList.remove("show");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    async function shareItem(title, relativeUrl) {
+      const url = new URL(relativeUrl, window.location.href).href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: title, text: title, url: url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const combinedText = `${title}\n${url}`;
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(combinedText);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = combinedText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+        document.body.removeChild(ta);
+      }
+      if (copied) showToast("تم نسخ الرابط");
+    }
+
+    function initFullVisibilityShareButtons(rootSelector) {
+      _shareObservers.forEach((obs) => obs.disconnect());
+      _shareObservers = [];
+
+      const elements = document.querySelectorAll(rootSelector || ".item-card");
+      if (!elements.length) return;
+
+      elements.forEach((el) => {
+        const shareBtn = el.querySelector(".share-btn");
+        if (!shareBtn) return;
+
+        if (!("IntersectionObserver" in window)) {
+          shareBtn.classList.add("visible-share");
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const rect = entry.boundingClientRect;
+              const vh = window.innerHeight || document.documentElement.clientHeight;
+              const fitsAndFullyVisible =
+                entry.isIntersecting &&
+                entry.intersectionRatio >= 0.99 &&
+                rect.top >= 0 &&
+                rect.bottom <= vh;
+
+              if (fitsAndFullyVisible) {
+                shareBtn.classList.add("visible-share");
+              } else {
+                shareBtn.classList.remove("visible-share");
+              }
+            });
+          },
+          { threshold: [0, 0.99, 1] }
+        );
+
+        observer.observe(el);
+        _shareObservers.push(observer);
+      });
+    }
+
     (function () {
       const items = typeof allFawaid !== "undefined" ? allFawaid : [];
       const container = document.getElementById("itemsContainer");
@@ -71,11 +402,13 @@
 
         if (!filtered.length) {
           container.innerHTML = '<div class="empty-state">لا توجد مواد مطابقة لبحثك في هذا القسم.</div>';
+          initFullVisibilityShareButtons(".item-card");
           return;
         }
 
         container.innerHTML = filtered.map((item) => {
           const readUrl = "read-fawaid.html?id=" + encodeURIComponent(item.id);
+          const safeTitle = String(item.title || "").replace(/"/g, "&quot;");
           return `
             <article class="item-card">
               <h3 class="item-title"><a href="${readUrl}">${item.title}</a></h3>
@@ -84,10 +417,18 @@
                 ${item.date ? `<span><i class="fa-regular fa-calendar-days"></i> ${item.date}</span>` : ""}
               </div>
               <p class="item-snippet">${item.snippet || ""}</p>
-              <a href="${readUrl}" class="read-more-btn">قراءة الفائدة <i class="fa-solid fa-arrow-left"></i></a>
+              <div class="card-actions">
+                <a href="${readUrl}" class="read-more-btn">قراءة الفائدة <i class="fa-solid fa-arrow-left"></i></a>
+                <button type="button" class="share-btn" onclick="shareItem(&quot;${safeTitle}&quot;, &quot;${readUrl}&quot;)">
+                  <i class="fa-solid fa-share-nodes"></i>
+                  <span>مشاركة</span>
+                </button>
+              </div>
             </article>
           `;
         }).join("");
+
+        initFullVisibilityShareButtons(".item-card");
       }
 
       renderItems("");
