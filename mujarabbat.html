@@ -89,5 +89,16 @@
                 ${formattedDate ? `<span><i class="fa-regular fa-calendar-days"></i> ${formattedDate}</span>` : ""}
               </div>
               <p class="item-snippet">${item.snippet || ""}</p>
-              <a href="${readUrl}"
-          
+              <a href="${readUrl}" class="read-more-btn">قراءة المجربة <i class="fa-solid fa-arrow-left"></i></a>
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderItems("");
+      searchInput.addEventListener("input", (e) => renderItems(e.target.value));
+    })();
+  </script>
+</body>
+    </html>
+  
