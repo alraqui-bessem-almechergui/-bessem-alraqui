@@ -3,75 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الراقي بسام المشرقي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>الراقي بسام المشرقي — منصة الرقية الشرعية</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
-      <div>
-        <span class="badge"><i class="fa-solid fa-moon"></i> بسم الله الرحمن الرحيم</span>
-        <h1 class="site-title">الراقي بسام المشرقي</h1>
-        <p class="site-subtitle">منصة علمية خاصة بالرقية الشرعية وكل ما يتعلق بها</p>
-      </div>
-      <nav class="main-nav" aria-label="الأقسام الرئيسية">
-        <a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> الرئيسية</a>
-        <a href="articles.html" class="nav-link"><i class="fa-solid fa-feather-pointed"></i> المقالات</a>
-        <a href="mujarabbat.html" class="nav-link"><i class="fa-solid fa-book-open"></i> المجربات</a>
-        <a href="fawaid.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> الفوائد واللطائف</a>
-        <a href="ruqya-fatwas.html" class="nav-link"><i class="fa-solid fa-scale-balanced"></i> فتاوى الرقى والعلاجات</a>
-      </nav>
-    </div>
+    <div class="basmala-badge">بسم الله الرحمن الرحيم</div>
+    <h1 class="site-title">الراقي بسام المشرقي</h1>
+    <p class="site-subtitle">منصة علمية خاصة بالرقية الشرعية وكل ما يتعلق بها</p>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link active">الرئيسية</a>
+      <a href="articles.html" class="nav-link">المقالات</a>
+      <a href="mujarabbat.html" class="nav-link">المجربات</a>
+      <a href="fawaid.html" class="nav-link">الفوائد واللطائف</a>
+      <a href="ruqya-fatwas.html" class="nav-link">فتاوى الرقى والعلاجات</a>
+    </nav>
   </header>
 
-  <main class="container main-content">
-    <aside class="hadith-card" aria-label="حديث نبوي شريف">
-      <p class="hadith-text">
-        عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:
-        <strong class="hadith-quote">«أَوْلَى النَّاسِ بِي يَوْمَ الْقِيَامَةِ أَكْثَرُهُمْ عَلَيَّ صَلَاةً»</strong>
-      </p>
-      <span class="hadith-source"><i class="fa-solid fa-bookmark"></i> أخرجه الإمام الترمذي</span>
-    </aside>
+  <main class="container">
+    <h2 class="section-heading">أحدث المواد المضافة</h2>
+    <div id="latest-items-container" class="items-grid"></div>
 
-    <section class="sections-grid" aria-label="أقسام الموقع">
-      <a href="articles.html" class="section-box">
-        <div class="section-icon"><i class="fa-solid fa-feather-pointed"></i></div>
-        <h2>المقالات</h2>
-        <p>مقالات وتأملات في الرقية واليقين وضوابط الاستشفاء والمنهج.</p>
-        <span class="section-cta">تصفح المقالات <i class="fa-solid fa-arrow-left"></i></span>
-      </a>
+    <h2 class="section-heading">أقسام المنصة</h2>
+    <div class="sections-grid">
+      <div class="card">
+        <h3 class="card-title">المقالات</h3>
+        <p class="card-desc">مقالات علمية وتأصيلية في الرقية الشرعية وضوابطها.</p>
+        <a href="articles.html" class="btn-secondary">تصفح المقالات ←</a>
+      </div>
 
-      <a href="mujarabbat.html" class="section-box">
-        <div class="section-icon"><i class="fa-solid fa-book-open"></i></div>
-        <h2>المجربات</h2>
-        <p>نقولات وفوائد وتجارب مضبوطة في باب الاستشفاء والدعاء والرقية.</p>
-        <span class="section-cta">تصفح المجربات <i class="fa-solid fa-arrow-left"></i></span>
-      </a>
+      <div class="card">
+        <h3 class="card-title">المجربات</h3>
+        <p class="card-desc">نقولات وفوائد وتجارب مضبوطة في باب الاستشفاء والدعاء والرقية.</p>
+        <a href="mujarabbat.html" class="btn-secondary">تصفح المجربات ←</a>
+      </div>
 
-      <a href="fawaid.html" class="section-box">
-        <div class="section-icon"><i class="fa-solid fa-lightbulb"></i></div>
-        <h2>الفوائد واللطائف</h2>
-        <p>لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
-        <span class="section-cta">تصفح الفوائد واللطائف <i class="fa-solid fa-arrow-left"></i></span>
-      </a>
+      <div class="card">
+        <h3 class="card-title">الفوائد واللطائف</h3>
+        <p class="card-desc">لطائف علمية وتنبيهات مختصرة تجمع بين التوكل واليقين وحسن العمل.</p>
+        <a href="fawaid.html" class="btn-secondary">تصفح الفوائد واللطائف ←</a>
+      </div>
 
-      <a href="ruqya-fatwas.html" class="section-box">
-        <div class="section-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-        <h2>فتاوى الرقى والعلاجات</h2>
-        <p>فتاوى وتوجيهات شرعية متعلقة بالرقية وضوابط العلاجات والوسائل.</p>
-        <span class="section-cta">تصفح الفتاوى <i class="fa-solid fa-arrow-left"></i></span>
-      </a>
-    </section>
+      <div class="card">
+        <h3 class="card-title">فتاوى الرقى والعلاجات</h3>
+        <p class="card-desc">مسائل وفتاوى وأحكام متعلقة بالرقى والعلاجات الشرعية.</p>
+        <a href="ruqya-fatwas.html" class="btn-secondary">تصفح فتاوى الرقى والعلاجات ←</a>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-content">
-      <p class="duaa-line">لا تنس أن تصلي وتسلم على رسول الله ﷺ</p>
-    </div>
+    لا تنس أن تصلي وتسلم على رسول الله ﷺ
   </footer>
+
+  <script src="articles.js"></script>
+  <script src="mujarabbat.js"></script>
+  <script src="fawaid.js"></script>
+  <script src="ruqya-fatwas.js"></script>
+  <script>
+    (function () {
+      const container = document.getElementById("latest-items-container");
+      const sources = [
+        { list: typeof allArticles !== "undefined" ? allArticles : [], label: "المقالات", readPage: "read-article.html" },
+        { list: typeof allMujarrabat !== "undefined" ? allMujarrabat : [], label: "المجربات", readPage: "read-mujarabbat.html" },
+        { list: typeof allFawaid !== "undefined" ? allFawaid : [], label: "الفوائد واللطائف", readPage: "read-fawaid.html" },
+        { list: typeof allRuqyaFatwas !== "undefined" ? allRuqyaFatwas : [], label: "فتاوى الرقى والعلاجات", readPage: "read-ruqya-fatwas.html" }
+      ];
+
+      const latestCards = [];
+      sources.forEach((src) => {
+        if (Array.isArray(src.list) && src.list.length > 0) {
+          src.list.slice(0, 3).forEach((entry) => {
+            latestCards.push({ ...entry, sectionLabel: src.label, readPage: src.readPage });
+          });
+        }
+      });
+
+      if (latestCards.length === 0) {
+        container.innerHTML = '<div class="item-card"><p class="item-snippet">لا توجد مواد منشورة بعد.</p></div>';
+        return;
+      }
+
+      container.innerHTML = latestCards
+        .map(
+          (item) => `
+          <article class="item-card">
+            <span class="item-section-tag">${item.sectionLabel}</span>
+            <h3 class="item-title">${item.title}</h3>
+            <div class="item-meta">
+              <span>${item.author || ""}</span>
+              <span>•</span>
+              <span>${item.date || ""}</span>
+            </div>
+            <p class="item-snippet">${item.snippet || ""}</p>
+            <a href="${item.readPage}?id=${encodeURIComponent(item.id)}" class="btn-primary">قراءة المادة كاملة</a>
+          </article>
+        `
+        )
+        .join("");
+    })();
+  </script>
 </body>
-</html>
+        </html>
+          
