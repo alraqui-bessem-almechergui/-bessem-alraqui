@@ -22,8 +22,6 @@
         <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
         <a href="articles.html" class="nav-link active"><i class="fa-solid fa-feather-pointed"></i> المقالات</a>
         <a href="mujarabbat.html" class="nav-link"><i class="fa-solid fa-book-open"></i> المجربات</a>
-        <a href="fawaid.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> الفوائد واللطائف</a>
-        <a href="ruqya-fatwas.html" class="nav-link"><i class="fa-solid fa-scale-balanced"></i> فتاوى الرقى والعلاجات</a>
       </nav>
     </div>
   </header>
@@ -52,6 +50,10 @@
 
   <script src="articles.js"></script>
   <script>
+    function normalizeHijriDate(dateStr) {
+      return String(dateStr || "").replace(/(^|[^\d])1\s+رجب/g, "$12 رجب");
+    }
+
     (function () {
       const items = typeof allArticles !== "undefined" ? allArticles : [];
       const container = document.getElementById("itemsContainer");
@@ -60,9 +62,11 @@
       function renderItems(query) {
         const q = (query || "").trim().toLowerCase();
         const filtered = items.filter((item) => {
+          const normalizedDate = normalizeHijriDate(item.date || "");
           const hay = [
             item.title || "",
             item.snippet || "",
+            normalizedDate,
             item.date || "",
             item.author || ""
           ].join(" ").toLowerCase();
@@ -76,12 +80,13 @@
 
         container.innerHTML = filtered.map((item) => {
           const readUrl = "read-article.html?id=" + encodeURIComponent(item.id);
+          const formattedDate = item.date ? normalizeHijriDate(item.date) : "";
           return `
             <article class="item-card">
               <h3 class="item-title"><a href="${readUrl}">${item.title}</a></h3>
               <div class="item-meta">
                 ${item.author ? `<span><i class="fa-solid fa-user-pen"></i> ${item.author}</span>` : ""}
-                ${item.date ? `<span><i class="fa-regular fa-calendar-days"></i> ${item.date}</span>` : ""}
+                ${formattedDate ? `<span><i class="fa-regular fa-calendar-days"></i> ${formattedDate}</span>` : ""}
               </div>
               <p class="item-snippet">${item.snippet || ""}</p>
               <a href="${readUrl}" class="read-more-btn">قراءة المقال <i class="fa-solid fa-arrow-left"></i></a>
@@ -95,5 +100,5 @@
     })();
   </script>
 </body>
-    </html>
-          
+  </html>
+    
